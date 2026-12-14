@@ -1,6 +1,6 @@
 {
   "anchors": {
-    "newest_sig": "m9qGF3BLFt1MEy3jH9rYfWGWq1jLAQ1D7RevaCGRzHtS2Utjh7j1DdQDaBCbqzFozhby52dYjCRxL5m8k51ZGrJ",
+    "newest_sig": "Vabkq6V79KKUmevUyfDWG4s8AfnSDbhWcRxXqgArYtFmpYG7DvBmbyvW8AaDnfqGF9UV1mgaVQWvAaG5gmKNXKN",
     "anchors": [
       {
         "tx_sig": "2dh2scHQewmwgeL65vKE1SXewJQsXfU9FmSwBt3z9mU4meS7kKkNoHMVU4ZNaNidULAFkmPXFvYmqyvxm6T4N9ko",
@@ -3313,6 +3313,12 @@
         "slot": 481211418,
         "block_time": 1797208631,
         "memo": "BTR1|mainnet|552|1683|eddfc9d2d38bb06e03f3d6891242026d183ff7dbb313e246c1d1a99101b57bdb|7637159f2787938dc315926ccd6b7cadfe2d7f0a0954dd39173010f4d37b9c4a|ff3c832598ee9dbfe943cf1793f634c9085c9b82d2fef0f82f0f3ed9d31d3687|83840250|84|1"
+      },
+      {
+        "tx_sig": "Vabkq6V79KKUmevUyfDWG4s8AfnSDbhWcRxXqgArYtFmpYG7DvBmbyvW8AaDnfqGF9UV1mgaVQWvAaG5gmKNXKN",
+        "slot": 481403345,
+        "block_time": 1797250031,
+        "memo": "BTR1|mainnet|553|1684|3cfead2dbe52cb76c7f4612de4589d03fcf924ad86e23564ec366d827f605131|b7ef6f44dae9a383eb953bd06a4c49b29f6b29bee515aea96480493d7c845223|c58dd92128fa1e3cf56be0d12b13f6c24b519f1bd33693b59fd13d9b0e4ee3fa|83850250|84|1"
       }
     ]
   },
