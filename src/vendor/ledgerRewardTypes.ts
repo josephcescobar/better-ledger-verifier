@@ -79,6 +79,9 @@ export const LEDGER_REWARD_TYPES = [
   // Tip a friend (2026-10-20): paired rows, same source_id "tip:<uuid>".
   "TIP_SENT",
   "TIP_RECEIVED",
+  // Airdrop fee (2026-12-15): a debit on the sender, same source_id as the
+  // airdrop; no one is credited (BETTER keeps it). lib/tips.ts TIP_FEE_BTR.
+  "TIP_FEE",
   // Legends mint (2026-10-25): a paid mint debits 249.9 $BTR; a failed mint
   // credits it back. source_id legend_mint:<LegendMint id>.
   "LEGEND_MINT",
