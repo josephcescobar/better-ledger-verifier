@@ -91,6 +91,11 @@ export const LEDGER_REWARD_TYPES = [
   // A Space: sponsored (debited when it goes live), booked (when it goes
   // live, or on a cancel inside 24 hours), or added time (when its slot starts).
   "BOUNCYHOUSE_SPACE",
+  // Daily Digest (2026-12-15, lib/digest/member.ts): a member's on-demand run,
+  // debited when it starts (5 $BTR Gold Nº, 6 Pro); credited back in full
+  // if the run fails. source_id digest_run:<Digest id>.
+  "DIGEST_RUN",
+  "DIGEST_RUN_REFUND",
 ] as const;
 
 export type LedgerRewardType = (typeof LEDGER_REWARD_TYPES)[number];
