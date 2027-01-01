@@ -23,9 +23,9 @@ const ZERO32: Buffer = Buffer.alloc(32);
 // Append-only by construction: adding rows never changes earlier peaks, so a
 // later root provably extends an earlier one.
 
-export function mmrRoot(rowHashes: Buffer[]): Buffer {
+export function createHistoryAccumulator() {
   const peaks: { hash: Buffer; height: number }[] = [];
-  for (const rowHash of rowHashes) {
+  function append(rowHash: Buffer) {
     let node = { hash: sha(Buffer.from([0x00]), Buffer.from("BTRMMR"), rowHash), height: 0 };
     while (peaks.length && peaks[peaks.length - 1].height === node.height) {
       const left = peaks.pop()!;
@@ -33,11 +33,20 @@ export function mmrRoot(rowHashes: Buffer[]): Buffer {
     }
     peaks.push(node);
   }
-  if (!peaks.length) return ZERO32;
-  // Bag the peaks right to left into one root.
-  let acc = peaks[peaks.length - 1].hash;
-  for (let i = peaks.length - 2; i >= 0; i--) acc = sha(Buffer.from([0x02]), peaks[i].hash, acc);
-  return acc;
+  function root() {
+    if (!peaks.length) return ZERO32;
+    // Bag the peaks right to left into one root.
+    let acc = peaks[peaks.length - 1].hash;
+    for (let i = peaks.length - 2; i >= 0; i--) acc = sha(Buffer.from([0x02]), peaks[i].hash, acc);
+    return acc;
+  }
+  return { append, root };
+}
+
+export function mmrRoot(rowHashes: Buffer[]): Buffer {
+  const history = createHistoryAccumulator();
+  rowHashes.forEach(history.append);
+  return history.root();
 }
 
 // ── Balances: a salted Merkle sum tree over every account's total ─────────
